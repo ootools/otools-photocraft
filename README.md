@@ -135,6 +135,7 @@ node scripts/smoke-mcp.mjs ..          # 参数是各 craft 仓库的共同父�
 
 | 插件版本 | 上游标签 | 上游提交 | 打包日期 |
 | --- | --- | --- | --- |
+| 0.2.4 | main | `c6455e46debbba0364489a8d95e6a5d6dd2236b1` | 2026-12-27 |
 | 0.2.2 | v0.18.0+ | `422ca7beda90d927643bcd074646ebbd37706d75` | 2026-10-31 |
 | 0.2.1 | v0.16.0 | `b1794c6e0608ccfc887213dcf58398977c5cb75e` | 2026-10-27 |
 | 0.1.3 | v0.11.1 | `46e538b3a2bacb533e89c7a30a99bbf2d91c3381` | 2026-10-21 |
@@ -170,7 +171,8 @@ pwsh -File scripts/deploy-to-otools.ps1
 URL 参数沿用上游：`?cpu` 强制 CPU 画布路径、`?webgl` 强制 WebGL2 后端。
 
 详细约定见 [AGENTS.md](./AGENTS.md)。
-## 当前移植快照（2026-11-25）
 
-当前 `upstream.pin` 固定到 [`e22facf45b0e`](https://github.com/storytold/photocraft/commit/e22facf45b0e7f0fbeb3b439ed44a950da9783b4)。
-本次同步包含上游自 `3c7bcd47348a` 之后的更新；插件发布版本维持不变，发布时再记录发行版本。
+## 当前移植快照（2026-12-27）
+
+插件 0.2.4 使用上游 0.24.6（`upstream.pin`：[`c6455e46debb`](https://github.com/storytold/photocraft/commit/c6455e46debbba0364489a8d95e6a5d6dd2236b1)）。
+同步上游图像处理与界面依赖，保留宿主导入、导出与语言切换。
