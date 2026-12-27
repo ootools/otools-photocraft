@@ -22,6 +22,9 @@ mod download;
 mod indexed_presets;
 #[cfg(target_arch = "wasm32")]
 mod otools;
+#[cfg(any(target_arch = "wasm32", test))]
+#[path = "../../upstream/apps/photocraft-web/src/pen_rotation.rs"]
+mod pen_rotation;
 #[cfg(target_arch = "wasm32")]
 mod preset_bridge;
 #[cfg(target_arch = "wasm32")]
