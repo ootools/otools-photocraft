@@ -110,7 +110,6 @@
       "command_batch",
       "command_list",
       "command_run",
-      "control_call",
       "doc_close",
       "doc_export",
       "doc_export_data_sets",
@@ -120,19 +119,13 @@
       "doc_new",
       "doc_open",
       "doc_place",
-      "doc_render_preview",
       "doc_replace_smart_object",
       "doc_save",
       "doc_select",
       "jobs_cancel",
       "jobs_list",
       "render_preview",
-      "session_list",
-      "ui_inspect",
-      "ui_menu_invoke",
-      "ui_pointer",
-      "ui_screenshot",
-      "ui_set"
+      "session_list"
     ],
     "resources": [
       "photocraft://document",

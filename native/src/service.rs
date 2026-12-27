@@ -447,16 +447,31 @@ mod tests {
     }
 
     #[test]
-    fn resource_templates_is_empty_but_answered() {
+    fn resource_template_reads_a_document_by_index() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        // 上游没有声明任何带参数的 URI 模板，但方法必须答得上（空表而非 method not found）。
         let result = list_resource_templates().expect("应答得上 resources/templates/list");
         let items = result
             .get("resourceTemplates")
             .or_else(|| result.get("resource_templates"))
             .and_then(Value::as_array)
             .expect("result 里必须有 resourceTemplates 数组");
-        assert!(items.is_empty(), "{result}");
+        let template = items.iter()
+            .find(|item| item["name"] == "document-by-index")
+            .expect("上游应提供按索引读取文档的模板");
+        assert_eq!(template["uriTemplate"], "photocraft://document/{index}");
+        assert_eq!(template["mimeType"], "application/json");
+
+        // 使用独立的空会话，让索引 0 始终指向本例新建的文档。
+        shutdown();
+        let created = call_tool("doc_new", &json!({"width": 8, "height": 8})).expect("新建文档");
+        assert_eq!(created["isError"], false, "{created}");
+        let uri = "photocraft://document/0";
+        let doc = read_resource(uri).expect("按模板读取新建文档");
+        assert_eq!(doc["contents"][0]["uri"], uri);
+        let text = doc["contents"][0]["text"].as_str().expect("文档状态应为文本");
+        assert!(serde_json::from_str::<Value>(text).is_ok(), "{text}");
+        assert!(read_resource("photocraft://document/not-an-index").is_err());
+        shutdown();
     }
 
     /// 与工具面同一条守门逻辑：`plugin.json` 的 `mcp.resources` 必须与上游实际资源双向一致。

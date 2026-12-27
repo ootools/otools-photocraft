@@ -86,8 +86,9 @@ otools-photocraft/
 
 ## MCP
 
-插件通过宿主的 **headless MCP 后端**暴露上游 `photocraft-automation` 的 25 个工具
-（`session_list` / `doc_open` / `doc_save` / `doc_render_preview` / `command_run` / `ui_*` …）。
+插件通过宿主的 **headless MCP 后端**暴露上游 `photocraft-automation` 的 20 个工具
+（`session_list` / `doc_open` / `doc_save` / `render_preview` / `command_run` …）。
+清单与无界面会话的工具列表一致，不列出桌面控制工具或旧别名 `doc_render_preview`。
 
 与 designcraft / pdfcraft 的差别：上游工具表由 `rmcp` 的 `#[tool_router]` 宏生成，
 **没有独立导出**。因此 `native/` 不复制工具定义，而是在 dylib 内起一个**常驻**的上游
@@ -112,6 +113,8 @@ MCP 服务，经 `tokio::io::duplex` 内存管道与它对话：
 | --- | --- | --- |
 | `photocraft://document` | `document` | 当前文档的 `doc_inspect` 状态（无会话时为空） |
 | `photocraft://commands` | `commands` | 命令目录（含 enabled 状态） |
+
+另有资源模板 `photocraft://document/{index}`，按 `session_list` 的零基索引读取文档状态。
 
 宿主 ABI 的三个 method：`__otools_mcp_resources__`（→ `{resources:[…]}`）、
 `__otools_mcp_resource_templates__`（→ `{resourceTemplates:[…]}`）、
